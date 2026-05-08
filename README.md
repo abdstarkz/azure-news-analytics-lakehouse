@@ -60,26 +60,7 @@ This project addresses these challenges using a scalable Azure-based Lakehouse a
 
 # End-to-End Data Pipeline Flow
 
-```mermaid
-flowchart LR
-
-A[External News API] --> B[Azure Data Factory]
-
-B --> C[Bronze Layer - ADLS Gen2]
-
-C --> D[Azure Databricks]
-
-D --> E[Silver Layer - Cleansed Data]
-
-E --> F[Gold Layer - Analytics Tables]
-
-F --> G[Power BI Dashboard]
-
-D --> H[Delta Lake Optimization]
-
-I[Azure Key Vault] --> B
-
-I --> D
+![alt text](result/mermaid-diagram.png)
 
 Medallion Architecture
 <p align="center"> <img src="alt.text[(architecture/image.png)]" width="90%"> </p>
