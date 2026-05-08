@@ -63,7 +63,7 @@ This project addresses these challenges using a scalable Azure-based Lakehouse a
 ![alt text](result/mermaid-diagram.png)
 
 Medallion Architecture
-<p align="center"> <img src="alt.text[(architecture/image.png)]" width="90%"> </p>
+<p align="center"> <img src="architecture/image.png" width="90%"> </p>
 Bronze Layer
 
 The Bronze layer stores raw API responses exactly as received from external news providers.
@@ -107,6 +107,7 @@ Azure Key Vault	Secure secret and API key management
 Power BI	Dashboard visualization and reporting
 Azure Monitor	Pipeline and cluster monitoring
 End-to-End Workflow
+
 Step 1 — API Data Ingestion
 
 Azure Data Factory uses REST API connectors to ingest news data from external providers.
@@ -130,6 +131,7 @@ Immutable storage
 Date partitioning
 Fault-tolerant ingestion
 Raw data preservation
+
 Step 3 — Databricks Transformation
 
 Azure Databricks notebooks process Bronze data using PySpark and Delta Lake.
@@ -163,16 +165,17 @@ Category insights
 Daily activity reporting
 ------------------------------------------------------------------------------------------
 Power BI Dashboard Analytics
+
 Dashboard 1 — News Trend Analytics
-<p align="center"> <img src="![alt text](result/image.png)" width="92%"> </p>
+<p align="center"> <img src="result/image.png" width="92%"> </p>
 KPIs
 Total Articles Processed
 Daily News Volume
 Top Publishers
 Category Distribution
 Country-wise News Trends
+
 Dashboard 2 — Sentiment Analytics
-<p align="center"> <img src="images/powerbi-dashboard-2.png" width="92%"> </p>
 KPIs
 Positive Sentiment Percentage
 Negative Sentiment Percentage
