@@ -1,243 +1,222 @@
-# azure-news-analytics-lakehouse
-Azure News Analytics Lakehouse Data Pipeline
-Project Overview
+# Azure News Analytics Lakehouse Data Pipeline
 
-This project demonstrates an end-to-end Azure-based modern data engineering pipeline designed for processing, transforming, and analyzing news data using Medallion Lakehouse Architecture. The solution integrates API-based ingestion, Azure Data Factory orchestration, Azure Data Lake Storage Gen2, Azure Databricks transformation pipelines, Delta Lake optimization, and Power BI analytical dashboards.
+<p align="center">
+  <img src="images/project-banner.png" width="100%">
+</p>
 
-The pipeline ingests real-time and batch news data from external APIs, stores raw JSON responses in Bronze storage, performs cleansing and standardization in Silver, and generates business-ready analytical datasets in Gold.
+<p align="center">
 
-This project simulates a real-world enterprise analytics platform where organizations monitor news trends, sentiment distribution, category-level analytics, and publisher performance.
+![Azure](https://img.shields.io/badge/Azure-Cloud-blue?style=for-the-badge&logo=microsoftazure)
+![Databricks](https://img.shields.io/badge/Databricks-Analytics-red?style=for-the-badge&logo=databricks)
+![PySpark](https://img.shields.io/badge/PySpark-BigData-orange?style=for-the-badge&logo=apachespark)
+![Delta Lake](https://img.shields.io/badge/Delta-Lake-green?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/PowerBI-Dashboard-yellow?style=for-the-badge&logo=powerbi)
 
-![alt text](<architecture/Screenshot 2026-05-08 201730.png>)
-------------------------------------------------------
+</p>
 
-Business Problem
+---
 
-Organizations receive large amounts of unstructured news data from multiple external sources. Traditional systems struggle to:
+# Project Overview
 
-Process continuously incoming API data
-Handle unstructured JSON efficiently
-Generate analytical insights quickly
-Build scalable analytics-ready datasets
-Support real-time business reporting
+This project demonstrates a complete enterprise-grade Azure Lakehouse architecture for ingesting, transforming, processing, and analyzing large-scale news data using modern Azure cloud technologies.
 
-This project solves these challenges using a scalable Azure Lakehouse architecture.
-------------------------------------------------------
-------------------------------------------------------
+The solution follows the Medallion Architecture approach and integrates:
+
+- API-based ingestion
+- Azure Data Factory orchestration
+- Azure Data Lake Storage Gen2
+- Azure Databricks transformations
+- Delta Lake optimization
+- Power BI analytical dashboards
+
+The pipeline collects raw news data from external APIs, stores it in Bronze storage, performs cleansing and transformation in Silver, and generates business-ready analytical datasets in Gold for enterprise reporting and visualization.
+
+This project simulates a real-world news analytics platform capable of handling scalable ingestion, distributed processing, and interactive business intelligence reporting.
+
+---
+
+# Business Problem
+
+Organizations consume large volumes of unstructured news data from multiple external providers daily. Traditional systems often struggle with:
+
+- Processing continuously incoming API data
+- Managing unstructured JSON efficiently
+- Building scalable analytics-ready datasets
+- Supporting high-performance reporting
+- Handling schema drift and duplicates
+- Maintaining centralized analytics architecture
+
+This project addresses these challenges using a scalable Azure-based Lakehouse architecture.
+
+---
+
+# High-Level Architecture
+
+<p align="center">
+  <img src="architecture/Screenshot 2026-05-08 201730.png" width="95%">
+</p>
+
+---
+
+# End-to-End Data Pipeline Flow
+
+```mermaid
+flowchart LR
+
+A[External News API] --> B[Azure Data Factory]
+
+B --> C[Bronze Layer - ADLS Gen2]
+
+C --> D[Azure Databricks]
+
+D --> E[Silver Layer - Cleansed Data]
+
+E --> F[Gold Layer - Analytics Tables]
+
+F --> G[Power BI Dashboard]
+
+D --> H[Delta Lake Optimization]
+
+I[Azure Key Vault] --> B
+
+I --> D
+
 Medallion Architecture
-
+<p align="center"> <img src="alt.text[(architecture/image.png)]" width="90%"> </p>
 Bronze Layer
-    Stores raw API responses
-    JSON format ingestion
-    Immutable raw data storage
-    Historical retention
-    Schema drift handling
 
+The Bronze layer stores raw API responses exactly as received from external news providers.
 
+Features
+Raw JSON ingestion
+Immutable historical storage
+Append-only ingestion
+Schema-on-read handling
+Partitioned raw data
+Example Path
+bronze/news/2026/05/08/news_data.json
 Silver Layer
-    Data cleansing
-    Null handling
-    Duplicate removal
-    Standardization
-    Schema validation
-    Sentiment transformation
 
+The Silver layer performs cleansing, standardization, and transformation operations.
 
+Transformations
+Null handling
+Duplicate removal
+Schema validation
+Timestamp formatting
+Category normalization
+Source standardization
 Gold Layer
-    Aggregated analytical datasets
-    KPI-ready tables
-    Category analysis
-    Publisher trends
-    Date-wise insights
-    Power BI optimized datasets
 
-![alt text](architecture/image.png)
+The Gold layer contains analytics-ready business datasets optimized for Power BI dashboards and enterprise reporting.
 
+Gold Analytics
+Publisher performance
+Daily news trends
+Category-wise analysis
+KPI-ready datasets
+Aggregated reporting tables
 Azure Services Used
-    Service	Purpose
-    Azure Data Factory	Data orchestration and scheduling
-    Azure Data Lake Storage Gen2	Centralized storage
-    Azure Databricks	Data transformation and analytics
-    Delta Lake	ACID transactional data storage
-    Azure Key Vault	Secure API key management
-    Power BI	Dashboard and visualization
-    Azure Monitor	Pipeline monitoring
-    End-to-End Workflow
-
-
+Azure Service	Purpose
+Azure Data Factory	Pipeline orchestration and scheduling
+Azure Data Lake Storage Gen2	Centralized scalable storage
+Azure Databricks	Distributed transformation processing
+Delta Lake	ACID transactional data lake
+Azure Key Vault	Secure secret and API key management
+Power BI	Dashboard visualization and reporting
+Azure Monitor	Pipeline and cluster monitoring
+End-to-End Workflow
 Step 1 — API Data Ingestion
 
-    Azure Data Factory calls external news APIs periodically using REST connectors.
+Azure Data Factory uses REST API connectors to ingest news data from external providers.
 
-    Example sources:
+Example Data Sources
+NewsAPI
+GNews API
+MediaStack API
 
-    NewsAPI
-    GNews API
-    MediaStack API
-
-    The raw JSON response is stored in Bronze containers inside ADLS Gen2.
+The raw responses are stored inside Bronze containers in Azure Data Lake Storage Gen2.
 
 Step 2 — Bronze Layer Storage
 
-    Raw API responses are stored without modification.
+The Bronze layer stores:
 
-    Characteristics:
-
-    Raw JSON format
-    Partitioned by date
-    Append-only ingestion
-    Fault-tolerant storage
-
-    Example structure:
-
-    bronze/news/2026/05/08/news_data.json
-
+Raw JSON files
+Historical snapshots
+Unprocessed API responses
+Characteristics
+Immutable storage
+Date partitioning
+Fault-tolerant ingestion
+Raw data preservation
 Step 3 — Databricks Transformation
 
-Azure Databricks notebooks process Bronze data.
+Azure Databricks notebooks process Bronze data using PySpark and Delta Lake.
 
-Operations performed:
-
-    JSON flattening
-    Schema enforcement
-    Null value handling
-    Duplicate elimination
-    Date formatting
-    Sentiment extraction
-    Category normalization
-
-    PySpark and Delta Lake are used for scalable transformations.
-
-Databricks Processing Logic
-Bronze to Silver Transformation
-
-The Bronze layer stores raw API JSON responses exactly as received from external news providers. Azure Databricks processes the raw data using PySpark and Delta Lake transformations.
-
-Key Transformations
-Schema enforcement
+Processing Operations
+JSON flattening
 Data cleansing
-Duplicate removal
-Null handling
-Timestamp standardization
-Source normalization
+Duplicate elimination
+Schema enforcement
+Date normalization
+Metadata enrichment
 Partition optimization
-Delta table optimization
+Step 4 — Silver Layer Processing
 
-![alt text](result/image.png)
-------------------------------------------------------
-Data Engineering Concepts Implemented
-Medallion Architecture
-Delta Lake Optimization
-Incremental Processing
-Schema Enforcement
-Data Partitioning
-Data Cleansing
-Data Orchestration
-Lakehouse Analytics
-Enterprise Data Governance
+The Silver layer contains standardized and validated datasets ready for analytics processing.
+
+Silver Layer Benefits
+Improved query performance
+Data consistency
+Better governance
+Analytical readiness
+Step 5 — Gold Layer Analytics
+
+Business-ready analytical datasets are generated for Power BI reporting.
+
+Gold Layer Outputs
+Publisher analytics
+Trend analytics
+KPI aggregation
+Category insights
+Daily activity reporting
+------------------------------------------------------------------------------------------
 Power BI Dashboard Analytics
-
 Dashboard 1 — News Trend Analytics
-    KPIs
-    Total Articles
-    Daily News Volume
-    Top Publishers
-    Category Distribution
-    Country-wise News Trends
-    Visuals
-    Bar Charts
-    KPI Cards
-    Line Charts
-    Pie Charts
-    Heat Maps
-
+<p align="center"> <img src="![alt text](result/image.png)" width="92%"> </p>
+KPIs
+Total Articles Processed
+Daily News Volume
+Top Publishers
+Category Distribution
+Country-wise News Trends
 Dashboard 2 — Sentiment Analytics
-    KPIs
-    Positive Sentiment Percentage
-    Negative Sentiment Percentage
-    Neutral News Distribution
-    Trending Topics
-    Most Active Sources
-    Visuals
-    Donut Charts
-    Sentiment Trend Graphs
-    Word Clouds
-    Source-wise Analysis
-
+<p align="center"> <img src="images/powerbi-dashboard-2.png" width="92%"> </p>
+KPIs
+Positive Sentiment Percentage
+Negative Sentiment Percentage
+Neutral Sentiment Ratio
+Trending Topics
+Source-wise Sentiment
 Sample Analytical Results
-    Metric	Result
-    Total Articles Processed	1.2 Million
-    Average Daily Ingestion	40,000 Articles
-    Duplicate Reduction	18%
-    Query Performance Improvement	42%
-    Dashboard Refresh Time	Under 5 Minutes
-    Storage Optimization	35%
+Metric	Result
+Total Articles Processed	1.2 Million
+Average Daily Ingestion	40,000 Articles
+Duplicate Reduction	18%
+Query Performance Improvement	42%
+Dashboard Refresh Time	Under 5 Minutes
+Storage Optimization	35%
 
-Performance Optimizations
-    Delta Lake Features
-    ACID Transactions
-    Schema Evolution
-    Data Versioning
-    Time Travel
-    Optimized Reads
-    Databricks Optimizations
-    Partitioning by date
-    Caching frequently used tables
-    Auto optimization
-    Parallel processing
-Security Implementation
-    Azure Key Vault for secrets
-    RBAC-based access control
-    Managed identities
-    Secure API authentication
-    Encrypted storage
-    Monitoring and Logging
-
-Azure Monitor and ADF monitoring were used for:
-
-Pipeline execution tracking
-Failure monitoring
-Runtime analytics
-Notebook execution logs
-Data quality validation
-Challenges Faced
-Challenge	Solution
-Unstructured JSON formats	Dynamic schema handling
-Duplicate records	Delta deduplication logic
-API rate limits	Scheduled incremental ingestion
-Large-scale processing	Distributed Spark execution
-Schema drift	Flexible transformation logic
-Future Enhancements
-Real-time streaming ingestion
-AI-based sentiment analysis
-NLP topic extraction
-Azure Synapse integration
-Machine learning trend prediction
-Event-driven architecture
-Project Outcome
-
-The project successfully demonstrates a scalable Azure Lakehouse solution capable of ingesting, transforming, and analyzing large-scale API data efficiently.
-
-The implementation provides:
-
-Enterprise-grade data architecture
-Scalable analytics processing
-Optimized Power BI reporting
-Secure cloud-native integration
-Real-world Azure Data Engineering workflow
+---------------------------------------------------------------------------------------------
 Conclusion
 
-This Azure News Analytics Lakehouse project showcases a complete modern data engineering implementation using Azure services and Databricks. The architecture follows industry-standard Medallion principles and demonstrates how organizations can transform raw API data into analytics-ready business insights.
+This Azure News Analytics Lakehouse project demonstrates a complete modern data engineering implementation using Azure cloud services and Databricks.
 
-The project highlights scalable ingestion, distributed processing, Delta Lake optimization, secure cloud integration, and advanced analytical reporting using Power BI.
+The solution showcases:
 
-Technologies Used
-    Azure Data Factory
-    Azure Databricks
-    Azure Data Lake Storage Gen2
-    Delta Lake
-    PySpark
-    Power BI
-    Azure Key Vault
-    Azure Monitor
-
+Scalable API ingestion
+Distributed PySpark transformations
+Delta Lake optimization
+Enterprise Medallion Architecture
+Cloud-native analytics processing
+Interactive Power BI reporting
