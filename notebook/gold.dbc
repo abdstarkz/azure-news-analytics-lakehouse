@@ -1,0 +1,31 @@
+from pyspark.sql.functions import *
+
+silver_df = spark.read.format("delta") \
+    .load("abfss://silver@newsstorage.dfs.core.windows.net/news_cleaned/")
+
+# Publisher analytics
+publisher_analytics = silver_df.groupBy("source_name") \
+    .agg(
+        count("news_title").alias("total_articles"),
+        avg("title_length").alias("avg_title_length")
+    ) \
+    .orderBy(desc("total_articles"))
+
+# Daily news trend analytics
+trend_analytics = silver_df.groupBy("published_date") \
+    .agg(
+        count("news_title").alias("daily_article_count")
+    )
+
+# Save Gold tables
+publisher_analytics.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .save("abfss://gold@newsstorage.dfs.core.windows.net/publisher_analytics/")
+
+trend_analytics.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .save("abfss://gold@newsstorage.dfs.core.windows.net/trend_analytics/")
+
+print("Gold layer analytics generated successfully")

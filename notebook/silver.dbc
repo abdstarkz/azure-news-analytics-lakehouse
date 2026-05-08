@@ -1,0 +1,42 @@
+from pyspark.sql.functions import *
+from pyspark.sql.types import *
+
+# Bronze layer path
+bronze_path = "abfss://bronze@newsstorage.dfs.core.windows.net/news/"
+
+# Read raw JSON files
+raw_df = spark.read.option("multiline", "true").json(bronze_path)
+
+# Flatten nested JSON structure
+news_df = raw_df.select(
+    col("title").alias("news_title"),
+    col("description").alias("news_description"),
+    col("content").alias("news_content"),
+    col("author"),
+    col("source.name").alias("source_name"),
+    col("publishedAt").alias("published_timestamp"),
+    col("url"),
+    current_timestamp().alias("ingestion_time")
+)
+
+# Data cleansing
+cleaned_df = news_df \
+    .filter(col("news_title").isNotNull()) \
+    .dropDuplicates(["news_title", "url"]) \
+    .withColumn(
+        "published_date",
+        to_date(col("published_timestamp"))
+    ) \
+    .withColumn(
+        "title_length",
+        length(col("news_title"))
+    )
+
+# Write to Silver Delta Table
+cleaned_df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .partitionBy("published_date") \
+    .save("abfss://silver@newsstorage.dfs.core.windows.net/news_cleaned/")
+
+print("Silver layer transformation completed successfully")

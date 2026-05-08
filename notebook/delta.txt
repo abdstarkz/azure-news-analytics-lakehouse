@@ -1,0 +1,9 @@
+spark.sql("""
+OPTIMIZE delta.`abfss://gold@newsstorage.dfs.core.windows.net/publisher_analytics/`
+ZORDER BY (source_name)
+""")
+
+spark.sql("""
+VACUUM delta.`abfss://gold@newsstorage.dfs.core.windows.net/publisher_analytics/`
+RETAIN 168 HOURS
+""")

@@ -8,7 +8,7 @@ The pipeline ingests real-time and batch news data from external APIs, stores ra
 
 This project simulates a real-world enterprise analytics platform where organizations monitor news trends, sentiment distribution, category-level analytics, and publisher performance.
 
-architecture/Screenshot 2026-05-08 201730.png
+![alt text](<architecture/Screenshot 2026-05-08 201730.png>)
 ------------------------------------------------------
 
 Business Problem
@@ -51,7 +51,7 @@ Gold Layer
     Date-wise insights
     Power BI optimized datasets
 
-architecture/image.png
+![alt text](architecture/image.png)
 
 Azure Services Used
     Service	Purpose
